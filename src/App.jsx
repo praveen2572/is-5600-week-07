@@ -1,25 +1,17 @@
-import React from 'react'
-import { Route, Routes} from 'react-router-dom';
+import { StoreProvider } from "./context/StoreContext";
+import Products from "./components/Products";
+import Cart from "./components/Cart";
+import Orders from "./components/Orders";
 
-import Header from './components/Header';
-import CardList from './components/CardList';
-import SingleView from './components/SingleView';
-import productData from './data/full-products';
-
-
-function App() {
-  
+export default function App() {
   return (
-    <div className="App">
-      <Header />
-      
-        <Routes>
-          <Route path="/" element={<CardList data={productData} />} />
-          <Route path="/product/:id" element={<SingleView data={productData} />} />
-        </Routes>
-      
-    </div>
+    <StoreProvider>
+      <div className="pa4">
+        <h1>React + Node Lab</h1>
+        <Products />
+        <Cart />
+        <Orders />
+      </div>
+    </StoreProvider>
   );
 }
-
-export default App;
